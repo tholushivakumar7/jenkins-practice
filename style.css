@@ -1,34 +1,335 @@
 
-body {
-    font-family: Arial, sans-serif;
+/* General Reset */
+* {
     margin: 0;
-    background-color: #f4f6f9;
-    color: #333;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-header {
-    background-color: #1f2937;
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #102a43;
+    color: white;
+}
+
+.logo {
+    font-size: 28px;
+    color: #f0b429;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #f0b429;
+}
+
+.nav-button {
+    background-color: #f0b429;
+    color: #102a43;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Hero Section */
+.hero {
+    height: 500px;
+    background:
+        linear-gradient(
+            rgba(16, 42, 67, 0.65),
+            rgba(16, 42, 67, 0.65)
+        ),
+        url("https://images.unsplash.com/photo-1566073771259-6a8506099945")
+        center/cover no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h2 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.primary-button {
+    background-color: #f0b429;
+    color: #102a43;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* About Section */
+.about {
+    text-align: center;
+    padding: 60px 10%;
+    background-color: white;
+}
+
+.about h2 {
+    font-size: 32px;
+    color: #102a43;
+    margin-bottom: 15px;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    color: #666;
+}
+
+/* Rooms Section */
+.rooms {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.rooms h2 {
+    font-size: 32px;
+    color: #102a43;
+}
+
+.section-description {
+    margin-bottom: 35px;
+    color: #666;
+}
+
+.room-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.room-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.room-card:hover {
+    transform: translateY(-8px);
+}
+
+.room-image {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+}
+
+.single-room {
+    background-image: url(
+        "https://images.unsplash.com/photo-1611892440504-42a792e24d32"
+    );
+}
+
+.double-room {
+    background-image: url(
+        "https://images.unsplash.com/photo-1590490360182-c33d57733427"
+    );
+}
+
+.deluxe-room {
+    background-image: url(
+        "https://images.unsplash.com/photo-1566665797739-1674de7a421a"
+    );
+}
+
+.room-details {
+    padding: 25px;
+}
+
+.room-details h3 {
+    font-size: 22px;
+    color: #102a43;
+    margin-bottom: 10px;
+}
+
+.room-details p {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.room-details h4 {
+    color: #d69e00;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.room-button {
+    display: inline-block;
+    background-color: #102a43;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.room-button:hover {
+    background-color: #f0b429;
+    color: #102a43;
+}
+
+/* Booking Section */
+.booking {
+    background-color: white;
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.booking h2 {
+    font-size: 32px;
+    color: #102a43;
+    margin-bottom: 30px;
+}
+
+.booking-form {
+    max-width: 650px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    text-align: left;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #102a43;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #f0b429;
+}
+
+/* Booking Button */
+.submit-button {
+    grid-column: span 2;
+    padding: 14px;
+    background-color: #f0b429;
+    color: #102a43;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background-color: #d69e00;
+}
+
+/* Footer */
+footer {
+    background-color: #102a43;
     color: white;
     text-align: center;
-    padding: 30px;
+    padding: 35px 20px;
 }
 
-main {
-    text-align: center;
-    padding: 40px;
+footer h3 {
+    color: #f0b429;
+    margin-bottom: 10px;
 }
 
-.card {
-    background-color: white;
-    padding: 25px;
-    margin: 20px auto;
-    max-width: 500px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #ddd;
+footer p {
+    margin: 8px 0;
 }
 
-footer {
-    text-align: center;
-    padding: 20px;
-    background-color: #e5e7eb;
+.copyright {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .room-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        padding: 20px 5%;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero-content h2 {
+        font-size: 32px;
+    }
+
+    .room-container {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-form {
+        grid-template-columns: 1fr;
+    }
+
+    .submit-button {
+        grid-column: span 1;
+    }
 }

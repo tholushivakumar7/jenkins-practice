@@ -4,29 +4,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevOps Practice Website</title>
+    <title>SmartStay Hotel Management</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- Navigation Bar -->
     <header>
-        <h1>DevOps Practice Website</h1>
-        <p>Learning CI/CD with Jenkins</p>
+        <nav class="navbar">
+            <h1 class="logo">SmartStay</h1>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#rooms">Rooms</a></li>
+                <li><a href="#booking">Booking</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#booking" class="nav-button">Book Now</a>
+        </nav>
     </header>
 
-    <main>
-        <h2>Welcome!</h2>
-        <p>This website will be used to practice Jenkins automation.</p>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Welcome to SmartStay Hotel</h2>
 
-        <div class="card">
-            <h3>Our DevOps Pipeline</h3>
-            <p>GitHub → Jenkins → Docker → Deployment</p>
+            <p>
+                Experience comfort, luxury, and exceptional hospitality.
+            </p>
+
+            <a href="#rooms" class="primary-button">
+                Explore Rooms
+            </a>
         </div>
-    </main>
+    </section>
 
-    <footer>
-        <p>Created for Jenkins learning</p>
+    <!-- About Section -->
+    <section class="about">
+        <h2>About Our Hotel</h2>
+
+        <p>
+            SmartStay provides comfortable rooms, excellent service,
+            and a relaxing environment for your perfect stay.
+        </p>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="rooms" id="rooms">
+        <h2>Our Rooms</h2>
+        <p class="section-description">
+            Choose the perfect room for your stay.
+        </p>
+
+        <div class="room-container">
+
+            <div class="room-card">
+                <div class="room-image single-room"></div>
+
+                <div class="room-details">
+                    <h3>Single Room</h3>
+                    <p>Comfortable room for one guest.</p>
+                    <h4>₹1,500 / Night</h4>
+                    <a href="#booking" class="room-button">
+                        Book Room
+                    </a>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-image double-room"></div>
+
+                <div class="room-details">
+                    <h3>Double Room</h3>
+                    <p>Spacious room for two guests.</p>
+                    <h4>₹2,500 / Night</h4>
+                    <a href="#booking" class="room-button">
+                        Book Room
+                    </a>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-image deluxe-room"></div>
+
+                <div class="room-details">
+                    <h3>Deluxe Room</h3>
+                    <p>Luxury room with premium facilities.</p>
+                    <h4>₹4,000 / Night</h4>
+                    <a href="#booking" class="room-button">
+                        Book Room
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking" id="booking">
+        <h2>Book Your Stay</h2>
+
+        <form class="booking-form">
+
+            <div class="form-group">
+                <label for="guest">Guest Name</label>
+                <input
+                    type="text"
+                    id="guest"
+                    placeholder="Enter your name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="room">Room Type</label>
+                <select id="room" required>
+                    <option value="">Select Room</option>
+                    <option>Single Room</option>
+                    <option>Double Room</option>
+                    <option>Deluxe Room</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="checkin">Check-in Date</label>
+                <input type="date" id="checkin" required>
+            </div>
+
+            <div class="form-group">
+                <label for="checkout">Check-out Date</label>
+                <input type="date" id="checkout" required>
+            </div>
+
+            <button type="submit" class="submit-button">
+                Confirm Booking
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h3>SmartStay Hotel</h3>
+
+        <p>
+            Your comfort is our priority.
+        </p>
+
+        <p>
+            Email: info@smartstay.com |
+            Phone: +91 98765 43210
+        </p>
+
+        <p class="copyright">
+            © 2026 SmartStay Hotel. All Rights Reserved.
+        </p>
     </footer>
-<h3>This Is Shiva</h3>
+
 </body>
 </html>
