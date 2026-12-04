@@ -6,35 +6,60 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Jenkins is getting the project from GitHub'
-                checkout scm
+                deleteDir()
+
+                git branch: 'main',
+                    url: 'https://github.com/tholushivakumar7/jenkins-practice.git'
             }
         }
 
-        stage('Validate Website') {
+        stage('Validate') {
             steps {
-                echo 'Checking website files'
-
-                bat 'if exist index.html (echo HTML file found) else (exit /b 1)'
-
-                bat 'if exist style.css (echo CSS file found) else (exit /b 1)'
+                sh '''
+                    test -f index.html
+                    test -f style.css
+                    test -f Dockerfile
+                    echo "All project files verified"
+                '''
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Website build completed'
+                sh '''
+                    mkdir -p build
+                    cp index.html style.css build/
+                '''
             }
         }
-    }
 
-    post {
-        success {
-            echo 'SUCCESS: Pipeline completed'
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: 'build/**',
+                    fingerprint: true
+            }
         }
 
-        failure {
-            echo 'FAILURE: Check the pipeline logs'
+        stage('Build Docker Image') {
+            steps {
+                sh '''
+                    docker build -t devops-website:latest .
+                '''
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                    docker rm -f devops-website || true
+
+                    docker run -d \
+                        --name devops-website \
+                        --restart unless-stopped \
+                        -p 8081:80 \
+                        devops-website:latest
+                '''
+            }
         }
     }
 }
