@@ -1,0 +1,34 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+header {
+    background-color: #1f2937;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+main {
+    text-align: center;
+    padding: 40px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #e5e7eb;
+}
